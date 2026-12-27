@@ -17,8 +17,6 @@ license = "LGPL"
 description = "JPEG 2000 image loader."
 keywords = ["j2k", "jp2", "jpeg2000", "image"]
 repository = "https://github.com/John-Nagle/jpeg2000-decoder"
-homepage = "https://github.com/John-Nagle/jpeg2000-decoder"
-
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
@@ -34,27 +32,26 @@ path = "src/bin/jpeg2000_decoder/main.rs" # replace bin.rs with name of your fil
 
 #   The OpenJPEG decoder.
 ####jpeg2k = "0.6.2"
-jpeg2k = {version = "0.10", default-features = false, features = ["image", "strict-mode", "openjpeg-sys"]}
-
-#   LLSD handler
-serde-llsd = "0.3.6"
+jpeg2k = {version = "0.11", default-features = false, features = ["image"]}
 
 #   Images
 image = {version = "0.25", default-features = false, features = ["png"]}
-####image = "0.23.14"
 
 #   Network
-ureq = "3.3"
+ureq = "3"
 
 #   Misc.
 anyhow = "1"
 argparse = "0.2.2"
-url = "2.5"
+
 parking_lot = "0.12"
+profiling = "1.0"
+log = "0.4"
 
 #   For tests.
+[dev-dependencies]
+serde-llsd = "0.3.6"
+url = "2.5"
 crossbeam-channel = "0.5"
 thread-priority = "0.13"
-log = "0.4"
-profiling = "1.0"
 simple_logger = "4.1"
